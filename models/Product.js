@@ -1,6 +1,10 @@
 const mongoose = require('mongoose');
 
 const productSchema = new mongoose.Schema({
+  owner: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Owner"
+  },
   userId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User"

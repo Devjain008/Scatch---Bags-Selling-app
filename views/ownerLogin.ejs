@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal Login - Scatch</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 md:p-8 relative overflow-hidden">
+
+  <!-- Background Glow FX -->
+  <div class="absolute top-[-10%] right-[-10%] w-[40rem] h-[40rem] bg-indigo-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+
+  <div class="w-full max-w-md bg-slate-900/80 backdrop-blur-2xl rounded-3xl border border-slate-800 shadow-2xl overflow-hidden relative z-10 p-8 sm:p-10">
+
+    <!-- Flash Alert Messages -->
+    <% if (typeof success !== 'undefined' && success) { %>
+      <div class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-4 py-3 rounded-xl flex items-center space-x-2 text-xs mb-6">
+        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <span><%= success %></span>
+      </div>
+    <% } %>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="bg-rose-500/10 border border-rose-500/30 text-rose-400 px-4 py-3 rounded-xl flex items-center space-x-2 text-xs mb-6">
+        <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <span><%= error %></span>
+      </div>
+    <% } %>
+
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <div class="w-12 h-12 rounded-2xl bg-indigo-600 flex items-center justify-center font-extrabold text-white text-2xl mx-auto shadow-lg shadow-indigo-500/30 mb-4">
+        S
+      </div>
+      <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Store Management</span>
+      <h1 class="text-3xl font-extrabold text-white mt-1">Admin Portal</h1>
+      <p class="text-slate-400 text-xs mt-1">Sign in with owner credentials</p>
+    </div>
+
+    <!-- Login Form -->
+    <form action="/owners/login" method="POST" class="space-y-5">
+      
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">
+          Admin Email
+        </label>
+        <input type="email" name="email" placeholder="admin@scatch.com" required
+          class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition">
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">
+          Password
+        </label>
+        <input type="password" name="password" placeholder="••••••••" required
+          class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition">
+      </div>
+
+      <button type="submit"
+        class="w-full bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 transition text-white font-bold py-3.5 rounded-xl shadow-lg shadow-indigo-600/30 text-sm">
+        Sign In as Admin
+      </button>
+
+    </form>
+
+    <div class="mt-8 pt-6 border-t border-slate-800 text-center space-y-2">
+      <p class="text-slate-400 text-xs">
+        Don't have an admin account?
+        <a href="/owners/register" class="text-indigo-400 font-semibold hover:underline">Register New Owner</a>
+      </p>
+      <p class="text-slate-500 text-xs">
+        <a href="/" class="hover:text-slate-300">&larr; Return to Customer Shop</a>
+      </p>
+    </div>
+
+  </div>
+
+</body>
+</html>

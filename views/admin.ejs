@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Scatch</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+      
+      <a href="/owners/admin" class="flex items-center space-x-3 group">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-white text-xl shadow-lg shadow-indigo-500/30">
+          S
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xl font-extrabold tracking-wider bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">SCATCH ADMIN</span>
+          <span class="text-[10px] text-indigo-400 font-semibold tracking-widest uppercase">Store Owner Panel</span>
+        </div>
+      </a>
+
+      <div class="flex items-center space-x-4">
+        <% if (typeof owner !== 'undefined' && owner) { %>
+          <a href="/owners/admin/createproduct" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs font-bold shadow-lg shadow-indigo-600/30 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            Add New Product
+          </a>
+
+          <a href="/shop" target="_blank" class="text-xs text-slate-400 hover:text-white transition px-3 py-2 rounded-lg border border-slate-800 flex items-center gap-1">
+            View Store &rarr;
+          </a>
+
+          <a href="/owners/logout" class="text-xs text-rose-400 hover:text-rose-300 transition px-3 py-2 rounded-lg border border-rose-500/20">
+            Logout
+          </a>
+        <% } else { %>
+          <a href="/owners/login" class="text-xs text-indigo-400 hover:underline font-semibold">Admin Login</a>
+        <% } %>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Flash Alerts -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 w-full">
+    <% if (typeof success !== 'undefined' && success) { %>
+      <div class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-5 py-3 rounded-xl flex items-center space-x-2 text-sm shadow-lg mb-4">
+        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <span><%= success %></span>
+      </div>
+    <% } %>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="bg-rose-500/10 border border-rose-500/30 text-rose-400 px-5 py-3 rounded-xl flex items-center space-x-2 text-sm shadow-lg mb-4">
+        <svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <span><%= error %></span>
+      </div>
+    <% } %>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+    <% if (typeof owner !== 'undefined' && owner) { %>
+      
+      <!-- Owner Welcome & Stats -->
+      <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 md:p-8 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Store Manager</span>
+          <h1 class="text-3xl font-extrabold text-white mt-1">Welcome, <%= owner.name %></h1>
+          <p class="text-slate-400 text-sm mt-1">
+            Email: <span class="text-slate-200"><%= owner.email %></span> | GST: <span class="text-slate-200"><%= owner.gstNumber %></span>
+          </p>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <div class="bg-slate-950 border border-slate-800 px-5 py-3 rounded-2xl text-center">
+            <span class="text-xs text-slate-500 block">Active Products</span>
+            <span class="text-2xl font-extrabold text-indigo-400"><%= products ? products.length : 0 %></span>
+          </div>
+
+          <div class="bg-slate-950 border border-slate-800 px-5 py-3 rounded-2xl text-center">
+            <span class="text-xs text-slate-500 block">Shop Orders</span>
+            <span class="text-2xl font-extrabold text-emerald-400"><%= orders ? orders.length : 0 %></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Management Section -->
+      <div class="mb-12">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h2 class="text-2xl font-bold text-white">Your Products</h2>
+            <p class="text-slate-400 text-xs mt-0.5">Manage products currently available in your store</p>
+          </div>
+
+          <a href="/owners/admin/createproduct" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            Create Product
+          </a>
+        </div>
+
+        <% if (products && products.length > 0) { %>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <% products.forEach(function(product) { %>
+              <div class="rounded-2xl border border-slate-800 overflow-hidden shadow-xl flex flex-col justify-between"
+                   style="background-color: <%= product.bgcolor || '#1e293b' %>;">
+
+                <div class="h-48 w-full p-4 relative flex items-center justify-center">
+                  <img src="<%= product.image %>" alt="<%= product.name %>" class="max-h-full max-w-full object-contain">
+                  <% if (product.discount > 0) { %>
+                    <div class="absolute top-3 left-3 bg-rose-600 text-white font-extrabold text-xs px-2.5 py-1 rounded-full">
+                      <%= product.discount %>% OFF
+                    </div>
+                  <% } %>
+                </div>
+
+                <div class="p-4 flex-1 flex flex-col justify-between"
+                     style="background-color: <%= product.panelcolor || '#0f172a' %>; color: <%= product.textcolor || '#ffffff' %>;">
+                  <div>
+                    <h3 class="font-bold text-base line-clamp-1"><%= product.name %></h3>
+                    <p class="text-xs opacity-75 mt-1">Price: ₹<%= product.price %> | Stock: <%= product.stock %></p>
+                  </div>
+
+                  <form action="/owners/product/delete/<%= product._id %>" method="POST" class="mt-4 pt-3 border-t border-white/10 flex justify-end">
+                    <button type="submit" onclick="return confirm('Are you sure you want to delete this product?')" class="bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+                      Delete Product
+                    </button>
+                  </form>
+                </div>
+
+              </div>
+            <% }); %>
+          </div>
+        <% } else { %>
+          <div class="text-center py-12 bg-slate-900/40 rounded-3xl border border-slate-800">
+            <p class="text-slate-400 text-sm">No products created yet.</p>
+            <a href="/owners/admin/createproduct" class="mt-4 inline-block bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition">
+              + Create First Product
+            </a>
+          </div>
+        <% } %>
+      </div>
+
+      <!-- Shop Orders Execution & Management Section -->
+      <div class="mb-10">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-white">Store Orders & Execution</h2>
+          <p class="text-slate-400 text-xs mt-0.5">Manage customer orders placed for products in your shop and execute status updates</p>
+        </div>
+
+        <% if (orders && orders.length > 0) { %>
+          <div class="space-y-6">
+            <% orders.forEach(function(order) { %>
+              <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 shadow-xl">
+                
+                <!-- Order Header & Customer Info -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+                  <div>
+                    <div class="flex items-center gap-3">
+                      <span class="text-sm font-bold text-white">Order #<%= order._id %></span>
+                      <span class="text-xs px-3 py-0.5 rounded-full font-bold
+                        <%= order.status === 'Delivered' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : '' %>
+                        <%= order.status === 'Shipped' ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30' : '' %>
+                        <%= order.status === 'Processing' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' : '' %>
+                        <%= order.status === 'Cancelled' ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30' : '' %>">
+                        ● <%= order.status %>
+                      </span>
+                    </div>
+
+                    <div class="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-4">
+                      <span>Date: <strong class="text-slate-200"><%= new Date(order.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) %></strong></span>
+                      <% if (order.userId) { %>
+                        <span>Customer: <strong class="text-slate-200"><%= order.userId.name %></strong> (<%= order.userId.email %>)</span>
+                        <% if (order.userId.contactNumber) { %>
+                          <span>Phone: <strong class="text-slate-200"><%= order.userId.contactNumber %></strong></span>
+                        <% } %>
+                      <% } %>
+                    </div>
+                  </div>
+
+                  <!-- Order Execution / Status Form -->
+                  <form action="/owners/order/status/<%= order._id %>" method="POST" class="flex items-center space-x-2">
+                    <select name="status" class="bg-slate-950 border border-slate-800 text-xs font-semibold text-white rounded-xl px-3 py-2 focus:outline-none focus:border-indigo-500">
+                      <option value="Processing" <%= order.status === 'Processing' ? 'selected' : '' %>>🚚 Processing</option>
+                      <option value="Shipped" <%= order.status === 'Shipped' ? 'selected' : '' %>>📦 Shipped</option>
+                      <option value="Delivered" <%= order.status === 'Delivered' ? 'selected' : '' %>>✅ Delivered</option>
+                      <option value="Cancelled" <%= order.status === 'Cancelled' ? 'selected' : '' %>>❌ Cancelled</option>
+                    </select>
+
+                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-md">
+                      Update & Notify
+                    </button>
+                  </form>
+                </div>
+
+                <!-- Products in this Order -->
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <% order.products.forEach(function(item) { %>
+                    <% const p = item.product; %>
+                    <% if (p) { %>
+                      <div class="flex items-center space-x-3 bg-slate-950 p-3 rounded-2xl border border-slate-800">
+                        <div class="w-14 h-14 rounded-xl flex-shrink-0 flex items-center justify-center p-1.5 relative overflow-hidden"
+                             style="background-color: <%= p.bgcolor || '#1e293b' %>;">
+                          <img src="<%= p.image %>" alt="<%= p.name %>" class="max-h-full max-w-full object-contain">
+                        </div>
+                        <div>
+                          <h4 class="font-bold text-xs text-white line-clamp-1"><%= p.name %></h4>
+                          <p class="text-[11px] text-slate-400 mt-0.5">
+                            Qty: <strong class="text-white"><%= item.quantity %></strong> | ₹<%= item.price %> each
+                          </p>
+                        </div>
+                      </div>
+                    <% } %>
+                  <% }); %>
+                </div>
+
+              </div>
+            <% }); %>
+          </div>
+        <% } else { %>
+          <div class="text-center py-12 bg-slate-900/40 rounded-3xl border border-slate-800">
+            <svg class="w-12 h-12 text-slate-600 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+            <p class="text-slate-400 text-sm">No orders placed for your shop yet.</p>
+          </div>
+        <% } %>
+      </div>
+
+    <% } else { %>
+
+      <!-- Owner Registration Screen -->
+      <div class="max-w-xl mx-auto bg-slate-900/80 border border-slate-800 rounded-3xl p-8 shadow-2xl">
+        <div class="text-center mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Admin Onboarding</span>
+          <h1 class="text-3xl font-extrabold text-white mt-1">Create Owner Account</h1>
+          <p class="text-slate-400 text-xs mt-1">Register as store owner to create products and manage orders</p>
+        </div>
+
+        <form action="/owners/register" method="POST" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name</label>
+            <input type="text" name="name" required placeholder="Jane Doe"
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address</label>
+            <input type="email" name="email" required placeholder="admin@store.com"
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Contact Number</label>
+            <input type="text" name="contact" required placeholder="+1 9876543210"
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">GST Number</label>
+            <input type="text" name="gstNumber" required placeholder="22AAAAA0000A1Z5"
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Profile Image URL (Optional)</label>
+            <input type="text" name="picture" placeholder="https://example.com/avatar.jpg"
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+            <input type="password" name="password" required placeholder="••••••••"
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+          </div>
+
+          <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-indigo-600/30 transition text-sm">
+            Create Admin Account
+          </button>
+        </form>
+
+        <div class="mt-6 text-center text-xs text-slate-400">
+          Already registered? <a href="/owners/login" class="text-indigo-400 font-semibold hover:underline">Admin Login</a>
+        </div>
+      </div>
+
+    <% } %>
+
+  </main>
+
+  <footer class="bg-slate-900 border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+    © 2026 Scatch Admin Control Center
+  </footer>
+
+</body>
+</html>

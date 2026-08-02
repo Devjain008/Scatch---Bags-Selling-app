@@ -1,12 +1,13 @@
 const mongoose = require("mongoose");
+const dbgr = require("debug")("development:mongoose");
 
 const connectDB = async () => {
     try {
         await mongoose.connect(process.env.MONGO_URI);
 
-        console.log("MongoDB Connected");
+        dbgr("MongoDB Connected");
     } catch (error) {
-        console.error("MongoDB Connection Failed:", error.message);
+        dbgr("MongoDB Connection Failed:", error.message);
         process.exit(1); // Stop the server
     }
 };
